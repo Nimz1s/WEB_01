@@ -14,3 +14,7 @@ uploads/*
 
 # Logs
 npm-debug.log*
+
+.env
+.env.*
+!.env.example
