@@ -4,7 +4,7 @@
 
 Здобувач освіти: Вознюк Ілля Сергійович
 Група: ІПЗ-41
-GitHub репозиторій: https://github.com/Nimz1s/WEB_01/edit/main/reports/lab4-report.md
+GitHub репозиторій: https://github.com/Nimz1s/WEB_01/edit/main/reports/lab5-report.md
 
 1. Мета роботи
 
@@ -140,22 +140,22 @@ Node.js, npm, VS Code, Git
 
 До остаточного примірника звіту необхідно додати власні скриншоти фактичного інтерфейсу TableBook. Нижче наведено рекомендовані місця та підписи; зображення не вставлено автоматично, оскільки потрібні реальні скриншоти запущеного застосунку.
 
-[МІСЦЕ ДЛЯ СКРИНШОТА]
+<img width="1917" height="965" alt="image" src="https://github.com/user-attachments/assets/617e2c5d-32f5-411e-aee3-75ab6ad6a802" />
 Рисунок 1 — Сторінка входу користувача (Login).
 
-[МІСЦЕ ДЛЯ СКРИНШОТА]
+<img width="1917" height="1022" alt="image" src="https://github.com/user-attachments/assets/bbbef8cf-2638-482c-bbde-3db6f9b00560" />
 Рисунок 2 — Сторінка реєстрації користувача (Register).
 
-[МІСЦЕ ДЛЯ СКРИНШОТА]
+<img width="1912" height="1017" alt="image" src="https://github.com/user-attachments/assets/c8c3b64d-63f9-4ad0-aca1-47b0b5102b24" />
 Рисунок 3 — Особиста панель користувача (Dashboard).
 
-[МІСЦЕ ДЛЯ СКРИНШОТА]
+<img width="1917" height="1028" alt="image" src="https://github.com/user-attachments/assets/d7875f13-f48f-4098-a81b-63db0a46b2fe" />
 Рисунок 4 — Список ресторанів із пагінацією.
 
-[МІСЦЕ ДЛЯ СКРИНШОТА]
+<img width="1913" height="1015" alt="image" src="https://github.com/user-attachments/assets/a8c47d9a-30a7-4751-a414-fa3050bc6e40" />
 Рисунок 5 — Форма створення ресторану.
 
-[МІСЦЕ ДЛЯ СКРИНШОТА]
+<img width="1916" height="1025" alt="image" src="https://github.com/user-attachments/assets/08ae9fdb-0efe-4f9d-afa7-76c7169575f9" />
 Рисунок 6 — Форма редагування ресторану.
 
 7. Відповіді на контрольні запитання
