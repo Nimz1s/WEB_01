@@ -9,7 +9,8 @@ const {
   createBooking,
   getMyBookings,
   getRestaurantBookings,
-  updateBookingStatus
+  updateBookingStatus,
+  cancelMyBooking
 } = require('../controllers/bookingController');
 
 /**
@@ -145,6 +146,36 @@ router.get(
  *       403:
  *         description: Access denied
  */
+
+/**
+ * @swagger
+ * /api/bookings/{id}/cancel:
+ *   patch:
+ *     summary: Cancel own booking
+ *     tags: [Bookings]
+ *     security:
+ *       - bearerAuth: []
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         required: true
+ *         schema:
+ *           type: string
+ *           format: uuid
+ *     responses:
+ *       200:
+ *         description: Booking cancelled
+ *       403:
+ *         description: Access denied
+ *       404:
+ *         description: Booking not found
+ */
+router.patch(
+  '/:id/cancel',
+  authenticateToken,
+  authorizeRoles('CUSTOMER'),
+  cancelMyBooking
+);
 router.patch(
   '/:id/status',
   authenticateToken,

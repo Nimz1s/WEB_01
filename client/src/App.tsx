@@ -1,4 +1,4 @@
-
+﻿
 import { BrowserRouter, Route, Routes } from 'react-router';
 
 import Layout from '@/components/layout/Layout';
@@ -13,6 +13,11 @@ import DashboardPage from '@/pages/DashboardPage';
 import RestaurantsPage from '@/pages/restaurants/RestaurantsPage';
 import RestaurantFormPage from '@/pages/restaurants/RestaurantFormPage';
 import RestaurantEditPage from '@/pages/restaurants/RestaurantEditPage';
+import BookingPage from '@/pages/booking/BookingPage';
+import RoleRoute from '@/components/common/RoleRoute';
+import RestaurantBookingsPage from '@/pages/restaurant-bookings/RestaurantBookingsPage';
+import MyBookingsPage from '@/pages/my-bookings/MyBookingsPage';
+import RestaurantTablesPage from '@/pages/restaurants/RestaurantTablesPage';
 
 function App() {
   return (
@@ -26,9 +31,14 @@ function App() {
 
           <Route element={<ProtectedRoute />}>
             <Route path="/dashboard" element={<DashboardPage />} />
+            <Route path="/booking" element={<BookingPage />} />
+            <Route element={<RoleRoute allowedRoles={['CUSTOMER']} />}> <Route path="/my-bookings" element={<MyBookingsPage />} /> </Route>
             <Route path="/restaurants" element={<RestaurantsPage />} />
             <Route path="/restaurants/new" element={<RestaurantFormPage />} />
             <Route path="/restaurants/:id/edit" element={<RestaurantEditPage />} />
+            <Route element={<RoleRoute allowedRoles={['RESTAURANT_ADMIN', 'SYSTEM_ADMIN']} />}>
+            <Route path="/restaurants/:id/tables" element={<RestaurantTablesPage />} />
+            <Route path="/restaurant-bookings" element={<RestaurantBookingsPage />} /> </Route>
           </Route>
 
           <Route path="*" element={<NotFoundPage />} />
@@ -39,3 +49,5 @@ function App() {
 }
 
 export default App;
+
+

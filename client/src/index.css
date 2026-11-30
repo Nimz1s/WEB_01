@@ -1,5 +1,5 @@
+
 @import 'tailwindcss';
-@import "tailwindcss";
 
 @custom-variant dark (&:where(.dark, .dark *));
 
@@ -19,4 +19,12 @@ body {
   min-width: 320px;
   min-height: 100vh;
   font-family: var(--font-sans);
+  color: #1f2937;
+  background-color: #f9fafb;
 }
+
+.dark body {
+  color: #f3f4f6;
+  background-color: #111827;
+}
+

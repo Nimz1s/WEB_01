@@ -1,6 +1,19 @@
 
 import { z } from 'zod';
 
+const getPlainTextLength = (html: string) => {
+  const text = html
+    .replace(/<[^>]*>/g, '')
+    .replace(/&nbsp;|&#160;/gi, ' ')
+    .replace(/&amp;/gi, '&')
+    .replace(/&lt;/gi, '<')
+    .replace(/&gt;/gi, '>')
+    .replace(/&quot;/gi, '"')
+    .replace(/&#39;|&apos;/gi, "'");
+
+  return text.trim().length;
+};
+
 export const restaurantSchema = z.object({
   name: z.string()
     .trim()
@@ -9,7 +22,10 @@ export const restaurantSchema = z.object({
 
   description: z.string()
     .trim()
-    .max(1000, 'Опис занадто довгий')
+    .refine(
+      (value) => getPlainTextLength(value) <= 1000,
+      'Опис не повинен перевищувати 1000 символів',
+    )
     .optional(),
 
   address: z.string()

@@ -67,6 +67,27 @@ const getAllRestaurants = async (req, res, next) => {
   }
 };
 
+// GET /api/restaurants/my
+// Get restaurants owned by current admin
+const getMyRestaurants = async (req, res, next) => {
+  try {
+    const restaurants = await prisma.restaurant.findMany({
+      where: {
+        ownerId: req.user.id
+      },
+      orderBy: {
+        createdAt: 'desc'
+      }
+    });
+
+    res.status(200).json({
+      data: restaurants
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
 // GET /api/restaurants/:id
 // Отримати ресторан за ID
 const getRestaurantById = async (req, res, next) => {
@@ -103,13 +124,13 @@ const createRestaurant = async (req, res, next) => {
 
     const restaurant = await prisma.restaurant.create({
       data: {
-      name,
-      description,
-      address,
-      phone,
-      imageUrl,
-      ownerId: req.user.id
-    }
+        name,
+        description,
+        address,
+        phone,
+        imageUrl,
+        ownerId: req.user.id
+      }
     });
 
     res.status(201).json(restaurant);
@@ -195,6 +216,7 @@ const deleteRestaurant = async (req, res, next) => {
 
 module.exports = {
   getAllRestaurants,
+  getMyRestaurants,
   getRestaurantById,
   createRestaurant,
   updateRestaurant,
