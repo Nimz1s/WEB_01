@@ -4,6 +4,9 @@ const router = express.Router();
 
 const validate = require('../middleware/validate');
 
+const { authenticateToken } = require('../middleware/auth');
+const { authorizeRoles } = require('../middleware/authorize');
+
 const {
   createTableSchema,
   updateTableSchema
@@ -14,7 +17,8 @@ const {
   getTableById,
   createTable,
   updateTable,
-  deleteTable
+  deleteTable,
+  reorderTables
 } = require('../controllers/tableController');
 
 /**
@@ -34,6 +38,47 @@ const {
  *       200:
  *         description: List of tables
  */
+
+/**
+ * @swagger
+ * /api/tables/reorder:
+ *   patch:
+ *     summary: Reorder restaurant tables
+ *     tags: [Tables]
+ *     security:
+ *       - bearerAuth: []
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *             required:
+ *               - restaurantId
+ *               - tableIds
+ *             properties:
+ *               restaurantId:
+ *                 type: string
+ *                 format: uuid
+ *               tableIds:
+ *                 type: array
+ *                 items:
+ *                   type: string
+ *                   format: uuid
+ *     responses:
+ *       200:
+ *         description: Tables reordered successfully
+ *       403:
+ *         description: Access denied
+ *       400:
+ *         description: Invalid table list
+ */
+router.patch(
+  '/reorder',
+  authenticateToken,
+  authorizeRoles('RESTAURANT_ADMIN'),
+  reorderTables
+);
 router.get('/', getAllTables);
 
 /**
@@ -92,8 +137,16 @@ router.get('/:id', getTableById);
  *         description: Table created
  *       400:
  *         description: Validation error
+ *     security:
+ *       - bearerAuth: []
  */
-router.post('/', validate(createTableSchema), createTable);
+router.post(
+  '/',
+  authenticateToken,
+  authorizeRoles('RESTAURANT_ADMIN'),
+  validate(createTableSchema),
+  createTable
+);
 
 /**
  * @swagger
@@ -126,8 +179,16 @@ router.post('/', validate(createTableSchema), createTable);
  *         description: Table updated
  *       404:
  *         description: Table not found
+ *     security:
+ *       - bearerAuth: []
  */
-router.put('/:id', validate(updateTableSchema), updateTable);
+router.put(
+  '/:id',
+  authenticateToken,
+  authorizeRoles('RESTAURANT_ADMIN'),
+  validate(updateTableSchema),
+  updateTable
+);
 
 /**
  * @swagger
@@ -147,7 +208,14 @@ router.put('/:id', validate(updateTableSchema), updateTable);
  *         description: Table deleted
  *       404:
  *         description: Table not found
+ *     security:
+ *       - bearerAuth: []
  */
-router.delete('/:id', deleteTable);
+router.delete(
+  '/:id',
+  authenticateToken,
+  authorizeRoles('RESTAURANT_ADMIN'),
+  deleteTable
+);
 
 module.exports = router;

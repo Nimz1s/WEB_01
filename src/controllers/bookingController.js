@@ -253,9 +253,88 @@ async function updateBookingStatus(req, res, next) {
   }
 }
 
+
+// Cancel booking by its owner (customer)
+async function cancelMyBooking(req, res, next) {
+  try {
+    const { id } = req.params;
+
+    const booking = await prisma.booking.findUnique({
+      where: { id },
+      include: {
+        table: {
+          include: {
+            restaurant: true
+          }
+        }
+      }
+    });
+
+    if (!booking) {
+      return res.status(404).json({
+        message: 'Booking not found'
+      });
+    }
+
+    if (booking.userId !== req.user.id) {
+      return res.status(403).json({
+        message: 'You cannot cancel this booking'
+      });
+    }
+
+    if (!['PENDING', 'CONFIRMED'].includes(booking.status)) {
+      return res.status(400).json({
+        message: 'This booking cannot be cancelled'
+      });
+    }
+
+    const updatedBooking = await prisma.booking.update({
+      where: { id },
+      data: { status: 'CANCELLED' },
+      include: {
+        table: {
+          include: {
+            restaurant: true
+          }
+        }
+      }
+    });
+
+    const notification = await prisma.notification.create({
+      data: {
+        userId: updatedBooking.table.restaurant.ownerId,
+        type: 'BOOKING_STATUS',
+        message: `A customer has cancelled a booking at ${updatedBooking.table.restaurant.name}.`
+      }
+    });
+
+    getIO()
+      .to(`user:${updatedBooking.userId}`)
+      .emit('booking:updated', {
+        id: updatedBooking.id,
+        status: updatedBooking.status,
+        startsAt: updatedBooking.startsAt,
+        endsAt: updatedBooking.endsAt
+      });
+
+    getIO()
+      .to(`user:${updatedBooking.table.restaurant.ownerId}`)
+      .emit('notification:new', notification);
+
+    return res.json({
+      message: 'Booking cancelled successfully',
+      booking: updatedBooking
+    });
+  } catch (error) {
+    next(error);
+  }
+}
+
+
 module.exports = {
   createBooking,
   getMyBookings,
   getRestaurantBookings,
-  updateBookingStatus
+  updateBookingStatus,
+  cancelMyBooking
 };

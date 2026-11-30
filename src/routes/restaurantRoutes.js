@@ -17,6 +17,7 @@ const {
 
 const {
   getAllRestaurants,
+  getMyRestaurants,
   getRestaurantById,
   createRestaurant,
   updateRestaurant,
@@ -67,6 +68,13 @@ const {
  */
 
 router.get('/', getAllRestaurants);
+
+router.get(
+  '/my',
+  authenticateToken,
+  authorizeRoles('RESTAURANT_ADMIN'),
+  getMyRestaurants
+);
 
 /**
  * @swagger

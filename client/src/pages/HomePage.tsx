@@ -1,8 +1,12 @@
-import { Link } from 'react-router';
+﻿import { Link } from 'react-router';
 import Button from '@/components/common/Button';
 import Card from '@/components/common/Card';
+import useAuthStore from '@/stores/authStore';
 
 const HomePage = () => {
+  const user = useAuthStore((state) => state.user);
+  const bookingPath = user ? '/booking' : '/register';
+
   return (
     <div className="space-y-12">
       <section className="py-16 text-center">
@@ -14,9 +18,13 @@ const HomePage = () => {
           Знаходьте улюблені ресторани та бронюйте столики онлайн швидко й зручно.
         </p>
 
-        <div className="mt-8 flex justify-center gap-4">
+        <div className="mt-8 flex flex-wrap justify-center gap-4">
+          <Link to={bookingPath}>
+            <Button size="lg">Забронювати столик</Button>
+          </Link>
+
           <Link to="/about">
-            <Button size="lg">Дізнатися більше</Button>
+            <Button size="lg" variant="outline">Дізнатися більше</Button>
           </Link>
         </div>
       </section>
@@ -38,7 +46,7 @@ const HomePage = () => {
             Зручне бронювання
           </h2>
           <p className="mt-2 text-gray-600 dark:text-gray-300">
-            Бронюйте столики онлайн у зручний для вас час.
+            Бронюйте столики онлайн на зручний для вас час.
           </p>
         </Card>
 

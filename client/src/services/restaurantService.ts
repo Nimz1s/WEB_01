@@ -12,8 +12,13 @@ export const restaurantService = {
       '/restaurants',
       { params: filters },
     );
+    
 
     return response.data;
+  },
+  getMyRestaurants: async (): Promise<Restaurant[]> => {
+    const response = await api.get<{ data: Restaurant[] }>('/restaurants/my');
+    return response.data.data;
   },
 
   getById: async (id: string) => {
@@ -28,6 +33,19 @@ export const restaurantService = {
 
   update: async (id: string, data: Partial<Restaurant>) => {
     const response = await api.put<Restaurant>(`/restaurants/${id}`, data);
+    return response.data;
+  },
+
+  uploadImage: async (id: string, file: File) => {
+    const formData = new FormData();
+    formData.append('image', file);
+
+    const response = await api.post<{
+      message: string;
+      imageUrl: string;
+      restaurant: Restaurant;
+    }>(`/restaurants/${id}/image`, formData);
+
     return response.data;
   },
 

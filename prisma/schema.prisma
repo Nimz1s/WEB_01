@@ -66,6 +66,7 @@ model RestaurantTable {
   id           String     @id @default(uuid()) @db.Uuid
   restaurantId String     @db.Uuid
   number       Int
+  sortOrder    Int        @default(0)
   capacity     Int
   isActive     Boolean    @default(true)
   restaurant   Restaurant @relation(fields: [restaurantId], references: [id], onDelete: Cascade)
